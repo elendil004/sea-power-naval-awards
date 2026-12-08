@@ -1,0 +1,14 @@
+{
+  "name": "sea-power-naval-awards",
+  "description": "Writes authentic US Navy and Marine Corps award citations for Sea Power: Naval Combat in the Missile Age campaigns.",
+  "version": "1.0.0",
+  "author": {
+    "name": "elendil004",
+    "url": "https://github.com/elendil004"
+  },
+  "homepage": "https://github.com/elendil004/sea-power-naval-awards",
+  "repository": "https://github.com/elendil004/sea-power-naval-awards",
+  "license": "MIT",
+  "keywords": ["sea-power", "naval", "awards", "citations", "us-navy", "modding"],
+  "skills": ["./"]
+}

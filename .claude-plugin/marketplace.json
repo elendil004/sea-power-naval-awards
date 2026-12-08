@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-marketplace.json",
+  "name": "sea-power-naval-awards",
+  "owner": {
+    "name": "elendil004",
+    "url": "https://github.com/elendil004"
+  },
+  "description": "Install Sea Power Naval Awards as a Claude plugin.",
+  "plugins": [
+    {
+      "name": "sea-power-naval-awards",
+      "source": "./",
+      "description": "Writes authentic US Navy and Marine Corps award citations for Sea Power: Naval Combat in the Missile Age campaigns.",
+      "license": "MIT",
+      "keywords": ["sea-power", "naval", "awards", "citations", "us-navy", "modding"]
+    }
+  ]
+}

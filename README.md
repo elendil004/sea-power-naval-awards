@@ -12,15 +12,17 @@ It is built from SECNAV M-1650.1, the *Navy and Marine Corps Awards Manual* (201
 ## Install
 
 ### Claude (web or desktop app)
-1. Download this repository: click the green **Code** button, then **Download ZIP**, and unzip it.
-2. Inside you'll find a folder named `sea-power-naval-awards`. Zip **that folder itself** (right-click it, then **Compress** or **Send to > Compressed folder**). The zip must contain the folder, not loose files.
-3. In Claude, go to **Customize > Skills**, click **+**, then **Create skill > Upload a skill**, and choose your zip.
-4. Code execution must be on (Settings > Capabilities).
+1. Click the green **Code** button on this page, then **Download ZIP**. Don't unzip it.
+2. In Claude, upload that zip as a plugin or skill (**Customize**, then the upload option).
+3. Code execution must be on (Settings > Capabilities).
 
 See Anthropic's guide: [Use skills in Claude](https://support.claude.com/en/articles/12512180-use-skills-in-claude).
 
 ### Claude Code
-Copy the `sea-power-naval-awards` folder into `~/.claude/skills/`.
+```
+/plugin marketplace add elendil004/sea-power-naval-awards
+/plugin install sea-power-naval-awards@sea-power-naval-awards
+```
 
 ## Use
 Ask in plain language, for example:
