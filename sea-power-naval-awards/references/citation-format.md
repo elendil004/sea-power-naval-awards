@@ -6,7 +6,7 @@
    - Posthumous: "The President of the United States takes pride in presenting the (AWARD NAME) posthumously to"
    - Then rank, name and service, centered, in caps. An unrestricted Navy officer takes two lines: "CAPTAIN JOHN A. SMITH" / "UNITED STATES NAVY". A Marine's second line is "UNITED STATES MARINE CORPS".
    - Then "for service as set forth in the following" and "CITATION:".
-   - The game may supply its own frame. Check the existing ini block before adding the introduction (see game-integration.md).
+   - **In Sea Power the game prints this frame** from the ribbon block's `CitationIssuingBody_en`, `CitationIssuance_en`, `CitationAwardName_en` and `CitationRecipient_en` keys. `CitationText_en` starts at the opening sentence (step 3).
 2. **Subsequent award** (if any), after the award name: "(Gold Star in lieu of the Second Award)".
 3. **Opening sentence:** mandatory standard wording, see the table below.
 4. **Body:**
@@ -62,7 +62,7 @@ The pronoun differs by form: "on him" in Form A, "upon himself" in Form B.
   - Marine: "...highest traditions of the Marine Corps and the United States Naval Service."
   - Army or Air Force: "...highest traditions of the United States Armed Forces."
   - Foreign navy: "...highest traditions of the naval service." (lowercase)
-- **Pronouns:** the game's commander has no set gender. Default to "his/him/himself" as period citations did, and offer a gender-neutral rewrite. Form A can avoid pronouns ("...reflected great credit on the Task Force and were in keeping..."), but that departs from standard wording. Flag it if used.
+- **Pronouns:** use the game's `{Self}` token for the reflexive ("reflected great credit upon {Self}"). Form B ("By his...") still needs a possessive the game has no token for. For a commander of either sex, use Form A with `{CommanderRank} {CommanderLastName}'s`, which needs no possessive pronoun.
 
 ## Attributes (Table 19)
 **Attribute pairs:**

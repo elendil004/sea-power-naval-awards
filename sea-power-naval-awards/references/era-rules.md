@@ -49,7 +49,32 @@ Combat V windows by award (from the 2019 manual):
 - **Bronze Star after 2000:** the restriction to hostile-fire or imminent-danger pay areas doesn't apply before 30 Oct 2000.
 - **Purple Heart:** terrorist-attack and peacekeeping wounds qualify only from 28 Mar 1973.
 
-## 4. Known gaps (what an older manual would settle)
+## 4. Who signs: Secretary of the Navy by date
+The game prints `CitationSignatureName_en` / `CitationSignatureTitle_en=Secretary of the Navy`. Use the Secretary in office on the `CitationDate_en`:
+
+| From | To | Secretary of the Navy |
+|---|---|---|
+| 8 Jun 1959 | 19 Jan 1961 | William B. Franke |
+| 25 Jan 1961 | 20 Dec 1961 | John B. Connally |
+| 4 Jan 1962 | 1 Nov 1963 | Fred Korth |
+| 29 Nov 1963 | 30 Jun 1967 | Paul H. Nitze |
+| 1 Sep 1967 | 24 Jan 1969 | Paul R. Ignatius |
+| 31 Jan 1969 | 4 May 1972 | John H. Chafee |
+| 4 May 1972 | 8 Apr 1974 | John W. Warner |
+| 8 Apr 1974 | 20 Jan 1977 | J. William Middendorf II |
+| 14 Feb 1977 | 24 Aug 1979 | W. Graham Claytor Jr. |
+| 24 Oct 1979 | 20 Jan 1981 | Edward Hidalgo |
+| 5 Feb 1981 | 10 Apr 1987 | John F. Lehman Jr. |
+| 1 May 1987 | 23 Feb 1988 | James H. Webb Jr. |
+| 28 Mar 1988 | 15 May 1989 | William L. Ball III |
+| 15 May 1989 | 26 Jun 1992 | H. Lawrence Garrett III |
+| 7 Jul 1992 | 20 Jan 1993 | Sean O'Keefe |
+| 22 Jul 1993 | 16 Nov 1998 | John H. Dalton |
+| 16 Nov 1998 | 20 Jan 2001 | Richard Danzig |
+
+Acting Secretaries filled the gaps. For a date in a gap, pick the nearest confirmed Secretary, or write "Acting Secretary of the Navy" as the title. Source: Wikipedia, "United States Secretary of the Navy". The game's stock campaign uses John Lehman for 1985, which is correct.
+
+## 5. Known gaps (what an older manual would settle)
 The 2019 manual does **not** settle these. Flag them when they come up. An older SECNAVINST 1650.1 (E/F/G, 1980s–1990s editions) would resolve them:
 1. Exact period wording of the combat V device statement on citations and certificates.
 2. The period standard opening and closing sentences, if they differed from the 2019 tables (opening-sentence standardization may be recent).

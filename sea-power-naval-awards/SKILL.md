@@ -10,9 +10,16 @@ Turns what happened in a Sea Power campaign mission (the ships, the commander, t
 ## The game constraints that shape every award
 
 - **The player is the task force commander**, an abstract officer, not a unit on the map. Personal awards go to that officer. The commander also wears any **unit award** earned by the flagship or the task force staff.
-- **Citation text is static.** The game fills only a few tokens: `{CommanderRank}`, `{CommanderName}`, `{TaskForceName}`, `{Date}`. Nothing else in the citation changes with how the mission played out, so the citation may state only what is **guaranteed** whenever the award fires (see "Write to the floor" below).
-- **Awards fire on mission completion.** In campaign.ini they're listed in `TaskForceModeRibbonAwards=`, and the citation text lives per ribbon in `commander_settings.ini` (`CitationText_en` and the national variants). See `references/game-integration.md`.
-- **No semicolons** anywhere in ini text, because the game cuts the line at `;`. Use a comma or a period instead.
+- **The commander starts as a Captain (O-6).** The stock setting is `CommanderStartingRankLevel=6`. That makes the Achievement Medal wrong and the Combat Action Ribbon valid, unless the campaign changes the starting rank.
+- **Citation text is static.** Only tokens vary:
+  - `{CommanderRank}`, `{CommanderName}`, `{CommanderLastName}` and `{Commander}` (the commander)
+  - `{Self}` (reflexive pronoun)
+  - `{TaskForceName}`, `{Date}`
+
+  Nothing else changes with how the mission played out. So the citation may state only what is **guaranteed** whenever the award fires (see "Write to the floor" below).
+- **The game draws the certificate frame.** Each `[Ribbon_<id>]` block in `commander_settings.ini` sets the issuing body, issuance line, award name, recipient, date and signature. `CitationText_en` is the **body only**.
+- **Awards fire on mission completion,** from `TaskForceModeRibbonAwards=id|id,Nation` in campaign.ini. New ribbon IDs must also go in `RibbonIds=`. See `references/game-integration.md`.
+- **One line per value, and no semicolons inside a value.** Use a comma or a period instead.
 
 ## Workflow
 
@@ -23,7 +30,7 @@ Ask for anything missing, in one short batch:
 - **The commander:** the assumed rank range (Captain? flag officer?), Navy or Marine Corps, and what is under command (a surface action group, a carrier group, a whole fleet task force).
 - **What the mission guarantees on completion:** the win condition, any scripted events, and what can vary between playthroughs.
 - **Where in the campaign the award sits:** a single mission, a multi-mission period, or the end of the campaign. Also ask what other awards the campaign already gives (duplicate-recognition rule).
-- **The ribbon IDs available** and the existing `commander_settings.ini` block for the ribbon, so the output matches its shape. If the creator can't supply them, say the ini block shape is unverified.
+- **The ribbon IDs in their campaign** (or the stock rack) and, if they have one, the existing `[Ribbon_<id>]` block. Otherwise use the template in `game-integration.md`.
 
 ### 2. Classify what is being recognized
 Read `references/award-selection.md`. Pick one:
@@ -56,7 +63,7 @@ Follow `references/citation-format.md` (personal) or `references/unit-awards.md`
 
 Adapt it for the game:
 - **Write to the floor.** State only what is true whenever the award fires: the scripted events and the win condition. Leave out kill counts, ships saved, or losses that vary by playthrough, unless the award is gated on them.
-- Use the tokens where the real citation has the name, rank and date. Refer to the commander as `{CommanderRank} {CommanderName}` in the body. Don't hard-code a rank the player might not hold.
+- **Commander tokens:** use `{CommanderRank} {CommanderName}` for the first mention, `{CommanderRank} {CommanderLastName}` after that, and "upon {Self}" in the closing. Don't hard-code a rank or a pronoun.
 - **Ship names:** all caps, with no "USS" and no hull number in the body (DECATUR). Spell out numbered units in caps (Destroyer Squadron NINE).
 - **No acronyms, jargon or abbreviations** (spell out "surface-to-air missile"). No bold or italics.
 - **Respect the length limits:**
@@ -67,7 +74,12 @@ Adapt it for the game:
 
 ### 6. Deliver
 Give the creator:
-1. **The ini block**, ready to paste, in the creator's existing shape (or the shape in `game-integration.md`, marked unverified).
+1. **The ini block,** ready to paste:
+   - the `CitationText_en` line, plus Japan and Australia variants if the campaign allows those nations
+   - any frame keys that need changing: `CitationIssuance_en` (who awards it), `CitationDate_en` and `CitationSignatureName_en` (the Secretary of the Navy on that date), `Devices`, `Name_en`
+   - for a ribbon not already in the campaign, the full `[Ribbon_<id>]` block, the `RibbonIds` entry and the `TaskForceModeRibbonAwards` line, with a note if the ribbon has no art.
+   
+   If the creator's existing block breaks a rule (wrong presenting authority, a V the year doesn't allow, an Achievement Medal for an O-6), say so.
 2. **The rationale**, a few lines:
    - why this award and level
    - what about the mission would raise it to the next award up, or drop it a level
